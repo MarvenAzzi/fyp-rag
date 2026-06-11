@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   Apple Design Tokens — Liquid Glass for the Web (via /apple-design)
+   ============================================================================ */
+@theme inline {
+  /* --- Typography --- */
+  --font-sans:
+    var(--font-inter-tight), -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", "Menlo", monospace;
+  --font-heading: var(--font-sans);
+
+  /* --- Apple type scale (iOS HIG) --- */
+  --text-large-title: 2.125rem;
+  --text-title-1: 1.75rem;
+  --text-title-2: 1.375rem;
+  --text-title-3: 1.25rem;
+  --text-headline: 1.0625rem;
+  --text-body: 1.0625rem;
+  --text-callout: 1rem;
+  --text-subhead: 0.9375rem;
+  --text-footnote: 0.8125rem;
+  --text-caption-1: 0.75rem;
+  --text-caption-2: 0.6875rem;
+
+  /* --- Squircle radii --- */
+  --radius-squircle-xs: 0.375rem;
+  --radius-squircle-sm: 0.625rem;
+  --radius-squircle-md: 0.875rem;
+  --radius-squircle-lg: 1.25rem;
+  --radius-squircle-xl: 1.75rem;
+  --radius-squircle-2xl: 2.5rem;
+  --radius-squircle-full: 9999px;
+  --radius-sm: var(--radius-squircle-sm);
+  --radius-md: var(--radius-squircle-md);
+  --radius-lg: var(--radius-squircle-lg);
+  --radius-xl: var(--radius-squircle-xl);
+
+  /* --- Core surface roles (shadcn-compatible) --- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* --- Apple system colors --- */
+  --color-system-red: var(--system-red);
+  --color-system-orange: var(--system-orange);
+  --color-system-yellow: var(--system-yellow);
+  --color-system-green: var(--system-green);
+  --color-system-mint: var(--system-mint);
+  --color-system-teal: var(--system-teal);
+  --color-system-cyan: var(--system-cyan);
+  --color-system-blue: var(--system-blue);
+  --color-system-indigo: var(--system-indigo);
+  --color-system-purple: var(--system-purple);
+  --color-system-pink: var(--system-pink);
+  --color-system-brown: var(--system-brown);
+
+  /* --- Materials --- */
+  --color-material-chrome: var(--material-chrome);
+  --color-material-thin: var(--material-thin);
+  --color-material-regular: var(--material-regular);
+  --color-material-thick: var(--material-thick);
+  --color-material-ultra-thick: var(--material-ultra-thick);
+
+  /* --- Vibrancy --- */
+  --color-vibrancy-primary: var(--vibrancy-primary);
+  --color-vibrancy-secondary: var(--vibrancy-secondary);
+  --color-vibrancy-tertiary: var(--vibrancy-tertiary);
+  --color-vibrancy-quaternary: var(--vibrancy-quaternary);
+  --color-vibrancy-separator: var(--vibrancy-separator);
+
+  /* --- Depth tiers --- */
+  --shadow-depth-floor: none;
+  --shadow-depth-surface: 0 1px 0 oklch(0 0 0 / 0.04), 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-depth-raised:
+    0 1px 0 oklch(0 0 0 / 0.04), 0 4px 12px -2px oklch(0 0 0 / 0.08),
+    0 2px 4px -1px oklch(0 0 0 / 0.04);
+  --shadow-depth-floating:
+    0 1px 0 oklch(0 0 0 / 0.06), 0 12px 32px -8px oklch(0 0 0 / 0.18),
+    0 4px 12px -2px oklch(0 0 0 / 0.08);
+  --shadow-depth-modal:
+    0 24px 64px -16px oklch(0 0 0 / 0.28), 0 12px 32px -8px oklch(0 0 0 / 0.16),
+    0 2px 6px -1px oklch(0 0 0 / 0.06);
+
+  /* --- Backdrop blur --- */
+  --blur-material-chrome: 8px;
+  --blur-material-thin: 16px;
+  --blur-material-regular: 24px;
+  --blur-material-thick: 36px;
+  --blur-material-ultra-thick: 50px;
+
+  /* --- Apple motion --- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-precise: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-deliberate: 700ms;
+  --spring-gentle: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================ Light mode ============================ */
+:root {
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.18 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 250);
+  --primary: oklch(0.55 0.21 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.003 250);
+  --secondary-foreground: oklch(0.22 0.01 250);
+  --muted: oklch(0.95 0.003 250);
+  --muted-foreground: oklch(0.5 0.012 250);
+  --accent: oklch(0.95 0.005 258);
+  --accent-foreground: oklch(0.22 0.01 250);
+  --destructive: oklch(0.58 0.23 27);
+  --border: oklch(0.91 0.004 250);
+  --input: oklch(0.93 0.003 250);
+  --ring: oklch(0.55 0.21 258 / 0.5);
+  --sidebar: oklch(0.97 0.003 250);
+  --sidebar-foreground: oklch(0.22 0.01 250);
+  --sidebar-primary: oklch(0.55 0.21 258);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.004 250);
+  --sidebar-accent-foreground: oklch(0.22 0.01 250);
+  --sidebar-border: oklch(0.91 0.004 250);
+  --sidebar-ring: oklch(0.55 0.21 258 / 0.5);
+  --radius: 0.875rem;
+
+  --system-red: oklch(0.62 0.23 27);
+  --system-orange: oklch(0.72 0.19 53);
+  --system-yellow: oklch(0.83 0.17 90);
+  --system-green: oklch(0.65 0.19 145);
+  --system-mint: oklch(0.74 0.13 180);
+  --system-teal: oklch(0.68 0.13 210);
+  --system-cyan: oklch(0.72 0.13 230);
+  --system-blue: oklch(0.6 0.22 258);
+  --system-indigo: oklch(0.5 0.22 282);
+  --system-purple: oklch(0.55 0.24 310);
+  --system-pink: oklch(0.66 0.22 0);
+  --system-brown: oklch(0.55 0.06 60);
+
+  --material-chrome: oklch(0.99 0.002 250 / 0.6);
+  --material-thin: oklch(0.99 0.002 250 / 0.7);
+  --material-regular: oklch(0.99 0.002 250 / 0.78);
+  --material-thick: oklch(0.99 0.002 250 / 0.86);
+  --material-ultra-thick: oklch(0.99 0.002 250 / 0.94);
+  --material-chrome-solid: oklch(0.985 0.002 250);
+  --material-thin-solid: oklch(0.98 0.002 250);
+  --material-regular-solid: oklch(0.975 0.002 250);
+  --material-thick-solid: oklch(0.97 0.002 250);
+  --material-ultra-thick-solid: oklch(0.965 0.002 250);
+
+  --vibrancy-primary: oklch(0.18 0.01 250);
+  --vibrancy-secondary: oklch(0.32 0.01 250 / 0.78);
+  --vibrancy-tertiary: oklch(0.4 0.01 250 / 0.56);
+  --vibrancy-quaternary: oklch(0.5 0.01 250 / 0.36);
+  --vibrancy-separator: oklch(0.6 0.005 250 / 0.28);
+}
+
+/* ============================ Dark mode ============================ */
+.dark {
+  --background: oklch(0.16 0.005 250);
+  --foreground: oklch(0.97 0.002 250);
+  --card: oklch(0.21 0.006 250);
+  --card-foreground: oklch(0.97 0.002 250);
+  --popover: oklch(0.23 0.006 250);
+  --popover-foreground: oklch(0.97 0.002 250);
+  --primary: oklch(0.7 0.18 258);
+  --primary-foreground: oklch(0.16 0.005 250);
+  --secondary: oklch(0.27 0.008 250);
+  --secondary-foreground: oklch(0.97 0.002 250);
+  --muted: oklch(0.27 0.008 250);
+  --muted-foreground: oklch(0.7 0.01 250);
+  --accent: oklch(0.3 0.012 258);
+  --accent-foreground: oklch(0.97 0.002 250);
+  --destructive: oklch(0.7 0.2 22);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.7 0.18 258 / 0.55);
+  --sidebar: oklch(0.19 0.006 250);
+  --sidebar-foreground: oklch(0.97 0.002 250);
+  --sidebar-primary: oklch(0.7 0.18 258);
+  --sidebar-primary-foreground: oklch(0.16 0.005 250);
+  --sidebar-accent: oklch(0.27 0.008 250);
+  --sidebar-accent-foreground: oklch(0.97 0.002 250);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.7 0.18 258 / 0.55);
+
+  --system-red: oklch(0.7 0.21 27);
+  --system-orange: oklch(0.78 0.18 53);
+  --system-yellow: oklch(0.88 0.16 90);
+  --system-green: oklch(0.74 0.18 145);
+  --system-mint: oklch(0.8 0.12 180);
+  --system-teal: oklch(0.74 0.12 210);
+  --system-cyan: oklch(0.78 0.12 230);
+  --system-blue: oklch(0.7 0.2 258);
+  --system-indigo: oklch(0.62 0.2 282);
+  --system-purple: oklch(0.68 0.22 310);
+  --system-pink: oklch(0.74 0.2 0);
+  --system-brown: oklch(0.62 0.06 60);
+
+  --material-chrome: oklch(0.25 0.006 250 / 0.55);
+  --material-thin: oklch(0.25 0.006 250 / 0.65);
+  --material-regular: oklch(0.25 0.006 250 / 0.74);
+  --material-thick: oklch(0.25 0.006 250 / 0.84);
+  --material-ultra-thick: oklch(0.25 0.006 250 / 0.92);
+  --material-chrome-solid: oklch(0.21 0.006 250);
+  --material-thin-solid: oklch(0.225 0.006 250);
+  --material-regular-solid: oklch(0.24 0.006 250);
+  --material-thick-solid: oklch(0.26 0.006 250);
+  --material-ultra-thick-solid: oklch(0.28 0.006 250);
+
+  --vibrancy-primary: oklch(0.97 0.002 250);
+  --vibrancy-secondary: oklch(0.85 0.005 250 / 0.78);
+  --vibrancy-tertiary: oklch(0.75 0.005 250 / 0.58);
+  --vibrancy-quaternary: oklch(0.65 0.005 250 / 0.38);
+  --vibrancy-separator: oklch(1 0 0 / 0.12);
+}
+
+/* ============== Reduced-transparency fallback (REQUIRED a11y) ============== */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .dark {
+    --material-chrome: var(--material-chrome-solid);
+    --material-thin: var(--material-thin-solid);
+    --material-regular: var(--material-regular-solid);
+    --material-thick: var(--material-thick-solid);
+    --material-ultra-thick: var(--material-ultra-thick-solid);
+  }
+  .apple-material {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ============================ Material + motion utilities ============================ */
+@layer components {
+  .apple-material {
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    background: var(--material);
+    box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.08);
+  }
+  .apple-material.material-chrome { --material: var(--material-chrome); --blur: var(--blur-material-chrome); }
+  .apple-material.material-thin { --material: var(--material-thin); --blur: var(--blur-material-thin); }
+  .apple-material.material-regular { --material: var(--material-regular); --blur: var(--blur-material-regular); }
+  .apple-material.material-thick { --material: var(--material-thick); --blur: var(--blur-material-thick); }
+  .apple-material.material-ultra-thick { --material: var(--material-ultra-thick); --blur: var(--blur-material-ultra-thick); }
+
+  .apple-interactive {
+    transition:
+      transform var(--duration-fast) var(--spring-snappy),
+      box-shadow var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-instant) var(--ease-standard);
+    will-change: transform;
+  }
+  .apple-interactive:hover { transform: translateY(-1px); }
+  .apple-interactive:active { transform: scale(0.97); transition-duration: var(--duration-instant); }
+}
+
+@layer utilities {
+  .transition-apple {
+    transition-property: background-color, color, border-color, opacity, transform, box-shadow, backdrop-filter;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+  .transition-apple-instant { transition-duration: var(--duration-instant); transition-timing-function: var(--ease-precise); }
+  .ease-spring-gentle { transition-timing-function: var(--spring-gentle); }
+  .ease-spring-snappy { transition-timing-function: var(--spring-snappy); }
+  .animate-dialog-in { animation: apple-dialog-in var(--duration-fast) var(--spring-gentle); }
+  .animate-popover-in { animation: apple-popover-in var(--duration-fast) var(--spring-snappy); }
+  .animate-message-in { animation: apple-message-in var(--duration-base) var(--spring-gentle); }
+}
+
+@keyframes apple-dialog-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes apple-popover-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes apple-message-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes apple-typing { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* ============================ Reduced-motion (REQUIRED) ============================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .apple-interactive:hover, .apple-interactive:active { transform: none !important; }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

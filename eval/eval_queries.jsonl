@@ -1,0 +1,4 @@
+# Human-written retrieval eval cases. One JSON object per line. Lines starting with # are ignored.
+# Format: {"query": "<layperson symptom description>", "gold_pcodes": ["P0010"]}
+#   gold may be gold_pcodes (["P0010"]), gold_vag ([16394]), or gold_ids (["row_000"]).
+# Add your cases below this line.

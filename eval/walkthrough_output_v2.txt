@@ -1,0 +1,115 @@
+
+======================================================================
+RETRIEVAL CASES (R01-R13)
+======================================================================
+
+[R01] (everyday symptom)
+  Query: My car shakes a lot when I'm idling at a stop sign, and it feels like it loses power for a second when I press the gas.
+  Expected: P0304
+  Top-5:    [('P0304', 0.622), ('P1559', 0.579), ('P0302', 0.655), ('P0361', 0.484), ('P0305', 0.654)]
+  Result:   PASS (rank 1)
+
+[R02] (everyday symptom)
+  Query: The brake pedal has started feeling softer than normal, almost spongy, and I noticed a little brake warning light on the dash.
+  Expected: P1914
+  Top-5:    [('P1914', 0.769), ('P0361', 0.376), ('P1479', 0.688), ('P0507', 0.415), ('P1479', 0.662)]
+  Result:   PASS (rank 1)
+
+[R03] (everyday symptom)
+  Query: My speedometer needle keeps jumping around or dropping to zero randomly while I'm driving, and the cruise control won't engage anymore.
+  Expected: P0501
+  Top-5:    [('P0501', 0.661), ('P0687', 0.408), ('P0501', 0.659), ('P0686', 0.407), ('P0502', 0.657)]
+  Result:   PASS (rank 1)
+
+[R04] (everyday symptom)
+  Query: The temperature gauge stays really low even after driving for twenty minutes, and the car was a bit harder to start this morning.
+  Expected: P0128
+  Top-5:    [('P0128', 0.592), ('P1672', 0.527), ('P1914', 0.363), ('P0117', 0.571), ('P0221', 0.415)]
+  Result:   PASS (rank 1)
+
+[R05] (everyday symptom)
+  Query: On really cold mornings my car takes forever to crank over before it finally starts, puffs out extra smoke right after, and a little dashboard warning light came on that wasn't there before.
+  Expected: P0684
+  Top-5:    [('P0684', 0.688), ('P1290', 0.465), ('P0684', 0.645), ('P0687', 0.484), ('P0671', 0.621)]
+  Result:   PASS (rank 1)
+
+[R06] (exact code)
+  Query: My OBD reader pulled up P0440, can you tell me what that means?
+  Expected: P0440
+  Top-5:    [('P0032', 0.472), ('P1559', 0.286), ('P0037', 0.47), ('P1530', 0.274), ('P1117', 0.46)]
+  Result:   FAIL (not in top 5)
+
+[R07] (exact code)
+  Query: The garage scanned my car and gave me code P0299 - is that something to worry about?
+  Expected: P0299
+  Top-5:    [('P1117', 0.447), ('P1115', 0.441), ('P0037', 0.457), ('P0299', 0.322), ('P0032', 0.457)]
+  Result:   PARTIAL (rank 4)
+
+[R08] (exact code)
+  Query: The diagnostic machine at the shop showed VAG fault 16785, what does that one mean?
+  Expected: P0401
+  Top-5:    [('P0502', 0.385), ('P2177', 0.276), ('P0600', 0.38), ('P1403', 0.309), ('P0501', 0.375)]
+  Result:   FAIL (not in top 5)
+
+[R09] (technical term)
+  Query: I think the MAF sensor, the G70 one, might be dirty or failing - could that be causing my issues?
+  Expected: P0103
+  Top-5:    [('P0103', 0.548), ('P0102', 0.536), ('P0104', 0.514), ('P0101', 0.51), ('P0361', 0.413)]
+  Result:   PASS (rank 1)
+
+[R10] (technical term)
+  Query: Could a fault in the cylinder 1 ignition coil explain why the engine misfires, runs roughly, and loses power when accelerating?
+  Expected: P0351
+  Top-5:    [('P0351', 0.567), ('P1355', 0.685), ('P0130', 0.456), ('P0354', 0.667), ('P1296', 0.303)]
+  Result:   PASS (rank 1)
+
+[R11] (odd phrasing)
+  Query: My AC is basically just blowing hot air at me like an oven vent, total joke, and half the time it won't even kick on.
+  Expected: P0532
+  Top-5:    [('P0532', 0.547), ('P2177', 0.234), ('P0531', 0.523), ('P1403', 0.194), ('P0480', 0.391)]
+  Result:   PASS (rank 1)
+
+[R12] (odd phrasing)
+  Query: Steering's gone all floaty and weird, like it's got a mind of its own - doesn't want to straighten back out after a turn.
+  Expected: P1696
+  Top-5:    [('P1696', 0.561), ('P1340', 0.258), ('P0568', 0.374), ('P1297', 0.243), ('P1508', 0.358)]
+  Result:   PASS (rank 1)
+
+[R13] (odd phrasing)
+  Query: Car smells like rotten eggs sometimes and feels totally gutless climbing hills, like it's running out of steam.
+  Expected: P1112
+  Top-5:    [('P1112', 0.525), ('P1340', 0.378), ('P0411', 0.517), ('P3008', 0.384), ('P1178', 0.514)]
+  Result:   PASS (rank 1)
+
+======================================================================
+TRIAGE CASES (T01-T12)
+======================================================================
+
+[T01] (differential) - check-engine-light-fuel-smell
+  Driver: My check engine light just turned on but the car still seems to drive fine.
+  Quattro: Have you noticed any unusual sounds coming from the engine?
+  Driver: I do notice a faint fuel smell sometimes near the back of the car.
+  Quattro: Have you noticed any changes in fuel efficiency recently?
+  Driver: No, it starts fine every time, no rough idle or stalling.
+  Quattro: Have you noticed any unusual smells coming from the exhaust?
+  Driver: not sure
+  -> no_match=False confidence=high headline=MECHANIC_ASAP
+  -> candidates: [('P0132', 'Critical', 'drivable_with_caution', 'MECHANIC_ASAP'), ('P0150', 'Critical', 'drivable_with_caution', 'MECHANIC_ASAP'), ('P1115', 'Critical', 'drivable_with_caution', 'MECHANIC_ASAP'), ('P1117', 'Warning', 'drivable_with_caution', 'BOOK_SOON')]
+  Result: PASS
+
+[T02] (differential) - dashboard-flicker-radio-cutout
+  Driver: Sometimes my dashboard lights flicker a little and the radio cuts out for a second.
+  Quattro: Do the dashboard lights flicker more when you are driving or when the car is idling?
+  Driver: The car starts fine every time, no issues there.
+  Quattro: Do you notice any unusual sounds when the dashboard lights flicker or the radio cuts out?
+  Driver: It happens randomly, not only when I'm using the AC or other accessories.
+  Quattro: Do the dashboard lights flicker or dim when you are using any electrical accessories, like the headlights or wipers?
+  Driver: not sure
+  -> no_match=False confidence=high headline=BOOK_SOON
+  -> candidates: [('P0561', 'Warning', 'drivable_with_caution', 'BOOK_SOON'), ('P0560', 'Warning', 'drivable_with_caution', 'BOOK_SOON'), ('P0562', 'Warning', 'drivable_with_caution', 'BOOK_SOON'), ('P1602', 'Info', 'drivable_with_caution', 'MONITOR')]
+  Result: PASS
+
+[T03] (differential) - sluggish-acceleration
+  Driver: My car feels really gutless when I try to accelerate, like it's struggling to get going.
+  Quattro: Is the check engine light illuminated on your dashboard?
+  Driver: Yes, it sometimes revs higher than normal before it actually shifts gears.

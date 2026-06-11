@@ -1,0 +1,31 @@
+[project]
+name = "vag-diag"
+version = "0.1.0"
+description = "Agent + RAG car fault-diagnosis pipeline over a VAG fault-code dataset"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.40",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-community>=0.3.0",
+    "cohere>=5.5",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26",
+    "ddgs>=6.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "sse-starlette>=2.1",
+    "pydantic>=2.7",
+    "openpyxl>=3.1",
+    "python-dotenv>=1.0",
+    "tenacity>=8.2",
+    "tqdm>=4.66",
+    "diskcache>=5.6",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

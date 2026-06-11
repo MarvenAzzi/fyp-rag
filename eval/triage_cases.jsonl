@@ -1,0 +1,4 @@
+# Human-written end-to-end triage cases. One JSON object per line. Lines starting with # are ignored.
+# Format: {"name": "...", "turns": ["<opening message>", "<answer 1>", ...],
+#          "expected_pcodes": ["P0010"], "expected_min_step": "MECHANIC_ASAP"}
+# Add your cases below this line.
